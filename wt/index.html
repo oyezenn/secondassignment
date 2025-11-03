@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Application / Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Application / Registration Form</h1>
+      <p class="subtitle">Fill in your details and submit. Your formatted application will appear below on success.</p>
+    </header>
+
+    <form id="appForm" novalidate>
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="full_name">Full Name<span class="req">*</span></label>
+            <input type="text" id="full_name" name="full_name" required placeholder="e.g., Priya Sharma" />
+          </div>
+          <div class="field">
+            <label for="email">Email<span class="req">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone<span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="e.g., +91 98765 43210" pattern="[+0-9()\-\s]{7,}" />
+          </div>
+          <div class="field">
+            <label>Gender<span class="req">*</span></label>
+            <div class="choices">
+              <label><input type="radio" name="gender" value="male" required /> Male</label>
+              <label><input type="radio" name="gender" value="female" /> Female</label>
+              <label><input type="radio" name="gender" value="other" /> Other</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth<span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Address</legend>
+        <div class="grid">
+          <div class="field span-2">
+            <label for="address">Street Address<span class="req">*</span></label>
+            <textarea id="address" name="address" rows="3" required placeholder="House / Street / Area"></textarea>
+          </div>
+          <div class="field">
+            <label for="city">City<span class="req">*</span></label>
+            <input type="text" id="city" name="city" required />
+          </div>
+          <div class="field">
+            <label for="state">State<span class="req">*</span></label>
+            <input type="text" id="state" name="state" required />
+          </div>
+          <div class="field">
+            <label for="zip">ZIP / Postal Code<span class="req">*</span></label>
+            <input type="text" id="zip" name="zip" required />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Program & Skills</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="program">Program Applying For<span class="req">*</span></label>
+            <select id="program" name="program" required>
+              <option value="">Select…</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+              <option>Business Administration</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label>Skills</label>
+            <div class="choices wrap">
+              <label><input type="checkbox" name="skills[]" value="HTML" /> HTML</label>
+              <label><input type="checkbox" name="skills[]" value="CSS" /> CSS</label>
+              <label><input type="checkbox" name="skills[]" value="JavaScript" /> JavaScript</label>
+              <label><input type="checkbox" name="skills[]" value="jQuery" /> jQuery</label>
+              <label><input type="checkbox" name="skills[]" value="PHP" /> PHP</label>
+              <label><input type="checkbox" name="skills[]" value="SQL" /> SQL</label>
+              <label><input type="checkbox" name="skills[]" value="Python" /> Python</label>
+              <label><input type="checkbox" name="skills[]" value="Java" /> Java</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <label class="terms"><input type="checkbox" name="terms" required /> I confirm the information provided is accurate.</label>
+        <button type="submit" id="submitBtn">Submit</button>
+      </div>
+    </form>
+
+    <section id="result" class="hidden" aria-live="polite"></section>
+
+    <footer>
+      <small>Built with HTML, CSS, JavaScript, and jQuery. This version renders results client-side (no server).</small>
+    </footer>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
